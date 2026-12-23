@@ -2,7 +2,7 @@
 
 <h1 align="center">CAIETop</h1>
 
-<p align="center">A free website that finds which Cambridge past paper a question is from, with the question number and mark scheme page.</p>
+<p align="center">Paste a Cambridge exam question and find the past paper it came from, with its question number and mark scheme answer.</p>
 
 <p align="center">
   <a href="https://caietop.pages.dev/"><img alt="Open the live website" src="https://img.shields.io/badge/Open%20the%20website-caietop.pages.dev-0a5fe6?style=for-the-badge"></a>
@@ -11,30 +11,64 @@
 
 ## Demo
 
-<p align="center"><a href="https://caietop.pages.dev/"><img src="media/demo.gif" alt="Choosing Biology, typing a question and finding its paper on CAIETop" width="820"></a></p>
+<p align="center"><img src="media/full-demo.gif" alt="Pasting a question, seeing the answer highlighted in the mark scheme, then opening the paper and mark scheme side by side" width="820"></p>
 
-<p align="center"><b><a href="https://caietop.pages.dev/">Try it live</a></b> | <b><a href="media/demo.mp4">Watch the demo video</a></b></p>
+<p align="center"><b><a href="media/full-demo.mp4">Watch the video</a></b> | <b><a href="https://caietop.pages.dev/">Try the public website</a></b></p>
+
+This is the full version, shown with a sample paper I wrote for the demo, so no real exam pages appear here.
 
 ## What it does
 
-Teachers and worksheets often use past paper questions without saying where they came from. Paste one into CAIETop and it tells you:
+Teachers and worksheets often use past paper questions without saying where they came from. Paste one into CAIETop and it:
 
-- the exam session and paper
-- the question number
-- the page in the question paper
-- the page in the mark scheme
+- finds the exam session, paper, question number and page
+- highlights the part you pasted
+- shows the mark scheme answer for that part, with the marks
+- opens the question paper and mark scheme side by side, at the right pages
+- lists the other papers if the same question was used more than once
+- has a light and a dark mode
+- still works if you make a typing mistake or only remember roughly what the question said
 
-If the same question was used in more than one paper, it lists them all.
+## Examples
 
-## How to use it
+I typed these in my own words instead of copying the question, then checked the results against the real papers.
 
-1. Pick your subject, and a paper number if you know it.
-2. Paste two or three lines of the question.
-3. Press **Find**.
+| Subject | What I typed | What it found | Mark scheme |
+|---|---|---|---|
+| Biology 9700 | how water moves up the xylem by cohesion and tension | Feb/March 2022, Paper 22, question 1(c), page 5 | page 6 |
+| Chemistry 0620 | why aluminium is extracted by electrolysis | May/June 2024, Paper 31, question 3, page 6 | page 6 |
+| Computer Science 9618 | benefits of using a relational database instead of a flat file | Oct/Nov 2024, Paper 12, question 6(a), page 8 | page 7 |
+| Chemistry 9701 | trend in thermal stability of group 2 carbonates | Oct/Nov 2025, Papers 41 and 43, question 1(a)(ii), page 3 | page 7 |
+
+These are from the full version. The public website may put a different paper first when several are close.
+
+Pasting two or three lines of the real question works best. Very short or general searches can match the wrong paper.
+
+## How accurate it is
+
+I copied 740 pieces of text from the papers with a different PDF reader and searched for each one. The full version found the right paper for 719 of them (97%). Most of the misses I looked at were formula pages or instructions that are printed the same in many papers.
+
+## Two versions
+
+| | Full version | Public website |
+|---|---|---|
+| Finds the paper, question and page | Yes | Yes |
+| Shows the question and answer | Yes | No |
+| Opens the paper and mark scheme | Yes | No |
+| Where it runs | On my computer | [caietop.pages.dev](https://caietop.pages.dev/) |
+
+The papers and mark schemes belong to Cambridge, so the full version stays on my computer.
+
+## How it works
+
+1. A Python script reads the text of each PDF, page by page, and works out where every question part starts. Papers with unreadable text are read from pictures of their pages.
+2. It reads the mark schemes too, and matches each answer to its question.
+3. When you search, rare words narrow it down to a few pages. The site then looks for the longest run of your words in the same order.
+4. The search runs in your browser with plain JavaScript, so your question is never sent to a server.
 
 ## Subjects
 
-The site searches 1,902 question papers.
+CAIETop searches 1,902 question papers.
 
 | Level | Subjects |
 |---|---|
@@ -43,6 +77,14 @@ The site searches 1,902 question papers.
 | IGCSE | Mathematics 0580, Physics 0625, Chemistry 0620 |
 
 ## Screenshots
+
+The full version, with the sample paper:
+
+| Question and answer | Paper and mark scheme side by side |
+|---|---|
+| <img src="media/full-result.png" alt="The question with the pasted part highlighted, and its mark scheme answer below"> | <img src="media/full-reader.png" alt="Question paper on the left and mark scheme on the right"> |
+
+The public website:
 
 | Home | Result |
 |---|---|
@@ -54,13 +96,10 @@ The site searches 1,902 question papers.
 
 ## Good to know
 
-- It is free, with no account and no ads.
-- It has a light and a dark mode. Use the button at the top right to switch.
-- Your question is searched on your own device and isn't sent to us.
+- The public website is free, with no account and no ads.
 - A computer found the page and question numbers, so a few may be wrong. Check the paper before you rely on one.
-- CAIETop is an independent project. It is not connected to Cambridge or approved by them, and it does not host the papers or mark schemes, which belong to Cambridge University Press & Assessment.
-
-This repository shows the website. The source code isn't included.
+- CAIETop is an independent project. It is not connected to Cambridge or approved by them. The papers and mark schemes belong to Cambridge University Press & Assessment, and none of them are in this repository.
+- This repository shows the project. The source code isn't included.
 
 ## More projects by SujailXD
 
