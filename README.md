@@ -97,7 +97,7 @@ The public website:
 ## Good to know
 
 - The public website is free, with no account and no ads.
-- A computer found the page and question numbers, so a few may be wrong. Check the paper before you rely on one.
+- A computer found the page and question numbers, so a few may be wrong. Check the paper before you rely on one. If one is wrong, please [report it](https://github.com/SujailXD/caietop/issues/new?template=wrong-match.yml).
 - CAIETop is an independent project. It is not connected to Cambridge or approved by them. The papers and mark schemes belong to Cambridge University Press & Assessment, and none of them are in this repository.
 - This repository shows the project. The source code isn't included.
 

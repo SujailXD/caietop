@@ -1,0 +1,39 @@
+name: Wrong or missing match
+description: CAIETop found the wrong paper, question, page or answer, or found nothing.
+title: "Wrong match: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping. Please describe the question in a few words and don't paste or attach whole exam pages. They belong to Cambridge.
+  - type: input
+    id: subject
+    attributes:
+      label: Subject and code
+      placeholder: Physics 0625
+    validations:
+      required: true
+  - type: input
+    id: search
+    attributes:
+      label: What you searched for
+      description: A few words are enough.
+    validations:
+      required: true
+  - type: input
+    id: found
+    attributes:
+      label: What CAIETop found
+      placeholder: May/June 2024, Paper 41, question 3, or nothing
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: The right paper, if you know it
+      placeholder: Oct/Nov 2023, Paper 42, question 5(b)
+  - type: input
+    id: device
+    attributes:
+      label: Browser and device
+      placeholder: Chrome on Android
