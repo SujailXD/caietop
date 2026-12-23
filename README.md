@@ -55,6 +55,7 @@ The site searches 1,902 question papers.
 ## Good to know
 
 - It is free, with no account and no ads.
+- It has a light and a dark mode. Use the button at the top right to switch.
 - Your question is searched on your own device and isn't sent to us.
 - A computer found the page and question numbers, so a few may be wrong. Check the paper before you rely on one.
 - CAIETop is an independent project. It is not connected to Cambridge or approved by them, and it does not host the papers or mark schemes, which belong to Cambridge University Press & Assessment.
